@@ -1,0 +1,38 @@
+Result=success
+Starting nas-backup.service - NAS snapshot ve restic yedegi...
+using parent snapshot 6522f3f8
+Files:          44 new,     0 changed,     0 unmodified
+Dirs:            0 new,     7 changed,     0 unmodified
+Added to the repository: 7.656 MiB (7.638 MiB stored)
+processed 44 files, 7.637 MiB in 0:01
+snapshot 710fc331 saved
+Applying Policy: keep 7 daily, 4 weekly, 6 monthly snapshots
+keep 2 snapshots:
+ID        Time                 Host        Tags        Reasons           Paths
+--------------------------------------------------------------------------------------------------------------
+6522f3f8  2026-12-17 11:01:50  nas-lab     daily       daily snapshot    /srv/nas/.snapshots/backup/accounting
+                                                       weekly snapshot   /srv/nas/.snapshots/backup/management
+                                                       monthly snapshot  /srv/nas/.snapshots/backup/shared
+710fc331  2026-12-17 11:04:04  nas-lab     daily       daily snapshot    /srv/nas/.snapshots/backup/accounting
+                                                       weekly snapshot   /srv/nas/.snapshots/backup/management
+                                                       monthly snapshot  /srv/nas/.snapshots/backup/shared
+--------------------------------------------------------------------------------------------------------------
+2 snapshots
+using temporary cache in /var/cache/restic/restic-check-cache-2486531535
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  2 / 2 snapshots
+read 5.0% of data packs
+[0:00] 100.00%  1 / 1 packs
+no errors were found
+TAMAM: 20261217-110403
+nas-backup.service: Deactivated successfully.
+Finished nas-backup.service - NAS snapshot ve restic yedegi.
+nas-backup.service: Consumed 2.052s CPU time.
+NEXT                        LEFT LAST PASSED UNIT             ACTIVATES
+Fri 2026-12-18 02:00:00 +03  14h -         - nas-backup.timer nas-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.

@@ -1,0 +1,84 @@
+---
+- name: Snapshot ve restic yedekleri
+  hosts: nas
+  become: true
+
+  tasks:
+    - name: restic kur
+      ansible.builtin.apt:
+        name: restic
+        state: present
+
+    - name: Yedek diskini bicimlendir (yalniz bossa)
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/disk/by-id/virtio-backup
+        opts: -L nasbackup
+
+    - name: Yedek diskini bagla
+      ansible.posix.mount:
+        path: /mnt/backup
+        src: LABEL=nasbackup
+        fstype: ext4
+        opts: noatime,nofail
+        state: mounted
+
+    - name: Ayar klasoru
+      ansible.builtin.file:
+        path: /etc/nas-backup
+        state: directory
+        mode: "0700"
+
+    - name: Yedek parolasi
+      ansible.builtin.copy:
+        dest: /etc/nas-backup/restic-password
+        content: "{{ restic_password }}\n"
+        mode: "0600"
+      no_log: true
+
+    - name: restic deposunu olustur
+      ansible.builtin.command:
+        cmd: restic -r /mnt/backup/repo --password-file /etc/nas-backup/restic-password init
+        creates: /mnt/backup/repo/config
+
+    - name: Yedek betigi
+      ansible.builtin.copy:
+        src: nas-backup.sh
+        dest: /usr/local/sbin/nas-backup
+        mode: "0755"
+
+    - name: Yedek servisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nas-backup.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=NAS snapshot ve restic yedegi
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/sbin/nas-backup
+          Nice=10
+          IOSchedulingClass=idle
+
+    - name: Her gece 02.00 zamanlayicisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nas-backup.timer
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Gunluk NAS yedegi
+
+          [Timer]
+          OnCalendar=*-*-* 02:00:00
+          Persistent=true
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Zamanlayici acik
+      ansible.builtin.systemd_service:
+        name: nas-backup.timer
+        state: started
+        enabled: true
+        daemon_reload: true

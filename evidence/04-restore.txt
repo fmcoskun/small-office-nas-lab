@@ -1,0 +1,34 @@
+ID        Time                 Host        Tags        Paths
+--------------------------------------------------------------------------------------------
+6522f3f8  2026-12-17 11:01:50  nas-lab     daily       /srv/nas/.snapshots/backup/accounting
+                                                       /srv/nas/.snapshots/backup/management
+                                                       /srv/nas/.snapshots/backup/shared
+
+710fc331  2026-12-17 11:04:04  nas-lab     daily       /srv/nas/.snapshots/backup/accounting
+                                                       /srv/nas/.snapshots/backup/management
+                                                       /srv/nas/.snapshots/backup/shared
+--------------------------------------------------------------------------------------------
+2 snapshots
+using temporary cache in /var/cache/restic/restic-check-cache-1555994241
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  2 / 2 snapshots
+
+read all data
+[0:00] 100.00%  3 / 3 packs
+
+no errors were found
+restoring <Snapshot 710fc331 of [/srv/nas/.snapshots/backup/shared /srv/nas/.snapshots/backup/accounting /srv/nas/.snapshots/backup/management] at 2026-12-17 11:04:04.72412411 +0300 +03 by root@nas-lab> to /var/tmp/restore.3Uh4/data
+Summary: Restored 51 files/dirs (7.637 MiB) in 0:00
+verifying files in /var/tmp/restore.3Uh4/data
+finished verifying 44 files in /var/tmp/restore.3Uh4/data (took 32ms)
+--- Canli veri ile karsilastirma
+shared: 40 dosya, icerik AYNI, izinler AYNI
+accounting: 3 dosya, icerik AYNI, izinler AYNI
+management: 1 dosya, icerik AYNI, izinler AYNI
+--- Yanlislikla silme, Btrfs snapshot'tan donus
+Dosya geri geldi: AYNI
+--- Yedek parolasi kaybolursa
+Yanlis parola: ACILAMADI

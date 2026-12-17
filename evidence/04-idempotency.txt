@@ -1,0 +1,39 @@
+
+PLAY [Snapshot ve restic yedekleri] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [restic kur] **************************************************************
+ok: [nas-lab]
+
+TASK [Yedek diskini bicimlendir (yalniz bossa)] ********************************
+ok: [nas-lab]
+
+TASK [Yedek diskini bagla] *****************************************************
+ok: [nas-lab]
+
+TASK [Ayar klasoru] ************************************************************
+ok: [nas-lab]
+
+TASK [Yedek parolasi] **********************************************************
+ok: [nas-lab]
+
+TASK [restic deposunu olustur] *************************************************
+ok: [nas-lab]
+
+TASK [Yedek betigi] ************************************************************
+ok: [nas-lab]
+
+TASK [Yedek servisi] ***********************************************************
+ok: [nas-lab]
+
+TASK [Her gece 02.00 zamanlayicisi] ********************************************
+ok: [nas-lab]
+
+TASK [Zamanlayici acik] ********************************************************
+ok: [nas-lab]
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
