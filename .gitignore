@@ -3,3 +3,4 @@
 .env
 *vault-pass*
 *.mp4
+secrets.yml
