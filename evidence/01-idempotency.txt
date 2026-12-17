@@ -1,0 +1,39 @@
+
+PLAY [Temel guvenlik sertlestirmesi] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [Tum paketleri guncelle] **************************************************
+ok: [nas-lab]
+
+TASK [Guvenlik paketlerini kur] ************************************************
+ok: [nas-lab]
+
+TASK [SSH ayarlari] ************************************************************
+ok: [nas-lab]
+
+TASK [UFW - SSH yalniz yerel agdan] ********************************************
+ok: [nas-lab]
+
+TASK [UFW - gelen trafigi varsayilan olarak reddet ve ac] **********************
+ok: [nas-lab]
+
+TASK [fail2ban SSH kurali] *****************************************************
+ok: [nas-lab]
+
+TASK [fail2ban acik] ***********************************************************
+ok: [nas-lab]
+
+TASK [Otomatik guvenlik guncellemeleri] ****************************************
+ok: [nas-lab]
+
+TASK [Yeniden baslatma gerekiyor mu] *******************************************
+ok: [nas-lab]
+
+TASK [Gerekiyorsa yeniden baslat] **********************************************
+skipping: [nas-lab]
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

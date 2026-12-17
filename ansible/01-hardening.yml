@@ -1,0 +1,93 @@
+---
+- name: Temel guvenlik sertlestirmesi
+  hosts: nas
+  become: true
+  vars:
+    admin_user: labadmin
+    lan_cidr: 192.168.122.0/24
+
+  tasks:
+    - name: Tum paketleri guncelle
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+        upgrade: dist
+
+    - name: Guvenlik paketlerini kur
+      ansible.builtin.apt:
+        name: [ufw, fail2ban, nftables, unattended-upgrades]
+        state: present
+
+    - name: SSH ayarlari
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-hardening.conf
+        mode: "0644"
+        validate: /usr/sbin/sshd -t -f %s
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          X11Forwarding no
+          MaxAuthTries 3
+          AllowUsers {{ admin_user }}
+      notify: SSH yeniden yukle
+
+    - name: UFW - SSH yalniz yerel agdan
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+        src: "{{ lan_cidr }}"
+
+    - name: UFW - gelen trafigi varsayilan olarak reddet ve ac
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: fail2ban SSH kurali
+      ansible.builtin.copy:
+        dest: /etc/fail2ban/jail.d/sshd.local
+        mode: "0644"
+        content: |
+          [sshd]
+          enabled = true
+          backend = systemd
+          maxretry = 5
+          findtime = 10m
+          bantime = 10m
+      notify: fail2ban yeniden baslat
+
+    - name: fail2ban acik
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        state: started
+        enabled: true
+
+    - name: Otomatik guvenlik guncellemeleri
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+
+    - name: Yeniden baslatma gerekiyor mu
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_file
+
+    - name: Gerekiyorsa yeniden baslat
+      ansible.builtin.reboot:
+      when: reboot_file.stat.exists
+
+  handlers:
+    - name: SSH yeniden yukle
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: reloaded
+
+    - name: fail2ban yeniden baslat
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        state: restarted
