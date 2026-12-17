@@ -37,6 +37,7 @@ flowchart LR
 | Power loss during a backup | Data intact, services restart, **next backup job failed** | [log](evidence/06-power-cut.txt) |
 | Same stale lock after the fix | Lock cleared, backup and check pass | [log](evidence/06-lock-fix.txt) |
 | Backup failure and camera outage | Phone alerts received | [log](evidence/06-alerts.txt) |
+| Full rebuild from a clean VM | All six playbooks pass, core tests repeated | [log](evidence/07-rebuild.txt) |
 
 ## What I learned
 

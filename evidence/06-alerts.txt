@@ -1,4 +1,3 @@
 gonderildi: HATA: nas-backup basarisiz oldu
 gonderildi: cam1 kayit yapmiyor
 gonderildi: cam1 yeniden kayit yapiyor
-atlandi"'

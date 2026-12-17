@@ -1,0 +1,59 @@
+##### 01-hardening.yml
+nas-lab                    : ok=12   changed=8    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+##### 02-storage.yml
+nas-lab                    : ok=11   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+##### 03-samba.yml
+nas-lab                    : ok=9    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+##### 04-backup.yml
+nas-lab                    : ok=11   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+##### 05-cctv.yml
+nas-lab                    : ok=15   changed=14   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+##### 06-alerts.yml
+nas-lab                    : ok=10   changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staff1    shared      RW
+staff1    accounting  --
+staff1    management  --
+acct1     shared      RW
+acct1     accounting  RW
+acct1     management  --
+manager1  shared      RW
+manager1  accounting  R-
+manager1  management  RW
+7.7M	/srv/nas/shared
+12K	/srv/nas/accounting
+4.0K	/srv/nas/management
+Result=success
+--- Canli veri ile karsilastirma
+shared: 40 dosya, icerik AYNI, izinler AYNI
+accounting: 4 dosya, icerik AYNI, izinler AYNI
+management: 1 dosya, icerik AYNI, izinler AYNI
+--- Yanlislikla silme, Btrfs snapshot'tan donus
+Dosya geri geldi: AYNI
+--- Yedek parolasi kaybolursa
+Yanlis parola: ACILAMADI
+cam2: Up 26 minutes
+cam1: Up 26 minutes
+nvr: Up 26 minutes
+--- Kayitlar (tamamlanmis son dosya)
+cam1: 28 dosya, son: 2026-12-17_12-38-59-011091_+0300.mp4
+codec_name=h264
+width=1280
+height=720
+duration=60.000000
+cam2: 28 dosya, son: 2026-12-17_12-38-59-017917_+0300.mp4
+codec_name=h264
+width=1280
+height=720
+duration=60.000000
+--- Canli izleme
+Parola ile: IZIN VAR
+Parolasiz:  RED
+--- Dinlenen portlar
+127.0.0.1:8888
+127.0.0.1:8560
+127.0.0.1:8554
+127.0.0.1:8555
+--- Disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vde        2.9G  193M  2.6G   7% /srv/cctv
+active
