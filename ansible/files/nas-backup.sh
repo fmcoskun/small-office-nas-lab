@@ -18,6 +18,10 @@ done
 
 exec 9>/run/nas-backup.lock
 flock -n 9 || { echo "HATA: baska bir yedek calisiyor" >&2; exit 1; }
+# Elektrik kesintisinden kalan sahipsiz kilidi temizle
+restic unlock
+# Elektrik kesintisinden kalan sahipsiz kilidi temizle
+restic unlock
 
 cleanup() {
   for s in $SHARES; do

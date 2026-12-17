@@ -1,0 +1,90 @@
+---
+- name: Ariza bildirimleri
+  hosts: nas
+  become: true
+
+  tasks:
+    - name: curl kur
+      ansible.builtin.apt:
+        name: curl
+        state: present
+
+    - name: Klasorler
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/nas-notify
+        - /etc/systemd/system/nas-backup.service.d
+        - /etc/systemd/system/cctv-guard.service.d
+
+    - name: ntfy konusu
+      ansible.builtin.copy:
+        dest: /etc/nas-notify/topic
+        content: "{{ ntfy_topic }}\n"
+        mode: "0600"
+      no_log: true
+
+    - name: Betikler
+      ansible.builtin.copy:
+        src: "{{ item }}.sh"
+        dest: "/usr/local/sbin/{{ item }}"
+        mode: "0755"
+      loop: [nas-notify, cctv-health]
+
+    - name: Hata bildirimi servisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nas-notify@.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=%i icin hata bildirimi
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/sbin/nas-notify "HATA: %i basarisiz oldu" %i
+
+    - name: Yedek ve disk korumasi hata verirse bildir
+      ansible.builtin.copy:
+        dest: "/etc/systemd/system/{{ item }}.service.d/alert.conf"
+        mode: "0644"
+        content: |
+          [Unit]
+          OnFailure=nas-notify@{{ item }}.service
+      loop: [nas-backup, cctv-guard]
+
+    - name: Kamera saglik servisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/cctv-health.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Kameralar kayit yapiyor mu
+
+          [Service]
+          Type=oneshot
+          Environment=PATH=/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+          ExecStart=/usr/local/sbin/cctv-health
+
+    - name: Kamera saglik zamanlayicisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/cctv-health.timer
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Kamera kaydini dakikada bir kontrol et
+
+          [Timer]
+          OnBootSec=3min
+          OnUnitActiveSec=1min
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Zamanlayici acik
+      ansible.builtin.systemd_service:
+        name: cctv-health.timer
+        state: started
+        enabled: true
+        daemon_reload: true

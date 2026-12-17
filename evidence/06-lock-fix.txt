@@ -1,0 +1,17 @@
+0
+ls: cannot access '/mnt/backup/repo/locks': Permission denied
+Result=success
+processed 46 files, 5.007 GiB in 2:32
+the `unlock` command can be used to remove stale locks
+successfully removed 1 locks
+processed 46 files, 5.007 GiB in 0:00
+[0:00] 100.00%  303 / 303 packs processed
+[0:00] 100.00%  301 / 301 packs processed
+no errors were found
+TAMAM: 20261217-114419
+processed 46 files, 5.007 GiB in 0:00
+[0:00] 100.00%  302 / 302 packs processed
+[0:00] 100.00%  301 / 301 packs processed
+no errors were found
+TAMAM: 20261217-114536
+0

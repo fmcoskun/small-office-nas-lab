@@ -1,0 +1,42 @@
+=== 1. Kesilen yedegin son satirlari
+Starting nas-backup.service - NAS snapshot ve restic yedegi...
+using parent snapshot c3fb9feb
+Geride kalan restic kilidi: 1
+=== 2. Servisler kendiliginden acildi mi
+/srv/nas: BAGLI
+/mnt/backup: BAGLI
+/srv/cctv: BAGLI
+smbd: active
+docker: active
+fail2ban: active
+nas-backup.timer: active
+cctv-guard.timer: active
+cam1: Up 56 seconds
+cam2: Up 56 seconds
+nvr: Up 56 seconds
+=== 3. Dosya butunlugu
+44 dosya: SAGLAM
+Status:           finished
+Error summary:    no errors found
+Disk hata sayaclari: 0
+=== 4. Kesinti anindaki kayitlar
+cam1 2026-12-17_11-34-59-328725_+0300.mp4: 3780980 bayt, sure: 60.000000
+cam1 2026-12-17_11-35-59-328725_+0300.mp4: 696320 bayt, sure: 11.000000
+cam1 su an: KAYIT VAR
+cam2 2026-12-17_11-34-57-544940_+0300.mp4: 3787109 bayt, sure: 60.000000
+cam2 2026-12-17_11-35-57-544830_+0300.mp4: 831488 bayt, sure: 13.000000
+cam2 su an: KAYIT VAR
+=== 5. Sonraki yedek, elle mudahale etmeden
+Sonuc: exit-code
+Added to the repository: 5.000 GiB (5.001 GiB stored)
+processed 46 files, 5.007 GiB in 2:32
+snapshot 51f3ca42 saved
+repo already locked, waiting up to 0s for the lock
+unable to create lock in backend: repository is already locked by PID 18068 on nas-lab by root (UID 0, GID 0)
+lock was created at 2026-12-17 11:34:53 (7m28.467396936s ago)
+storage ID e4a97233
+the `unlock` command can be used to remove stale locks
+nas-backup.service: Main process exited, code=exited, status=1/FAILURE
+nas-backup.service: Failed with result 'exit-code'.
+Failed to start nas-backup.service - NAS snapshot ve restic yedegi.
+nas-backup.service: Consumed 3min 12.357s CPU time.

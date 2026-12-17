@@ -1,0 +1,40 @@
+
+PLAY [Ariza bildirimleri] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [curl kur] ****************************************************************
+ok: [nas-lab]
+
+TASK [Klasorler] ***************************************************************
+ok: [nas-lab] => (item=/etc/nas-notify)
+ok: [nas-lab] => (item=/etc/systemd/system/nas-backup.service.d)
+ok: [nas-lab] => (item=/etc/systemd/system/cctv-guard.service.d)
+
+TASK [ntfy konusu] *************************************************************
+ok: [nas-lab]
+
+TASK [Betikler] ****************************************************************
+ok: [nas-lab] => (item=nas-notify)
+ok: [nas-lab] => (item=cctv-health)
+
+TASK [Hata bildirimi servisi] **************************************************
+ok: [nas-lab]
+
+TASK [Yedek ve disk korumasi hata verirse bildir] ******************************
+ok: [nas-lab] => (item=nas-backup)
+ok: [nas-lab] => (item=cctv-guard)
+
+TASK [Kamera saglik servisi] ***************************************************
+ok: [nas-lab]
+
+TASK [Kamera saglik zamanlayicisi] *********************************************
+ok: [nas-lab]
+
+TASK [Zamanlayici acik] ********************************************************
+ok: [nas-lab]
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
