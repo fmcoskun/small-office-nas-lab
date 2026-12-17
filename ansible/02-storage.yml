@@ -1,0 +1,88 @@
+---
+- name: Btrfs RAID1, klasorler ve izinler
+  hosts: nas
+  become: true
+  vars:
+    disk1: /dev/disk/by-id/virtio-data1
+    disk2: /dev/disk/by-id/virtio-data2
+    nas_root: /srv/nas
+    shares:
+      - { name: shared, group: nas-staff }
+      - { name: accounting, group: nas-accounting }
+      - { name: management, group: nas-managers }
+    nas_users:
+      - { name: staff1, groups: [nas-staff] }
+      - { name: acct1, groups: [nas-staff, nas-accounting] }
+      - { name: manager1, groups: [nas-staff, nas-managers] }
+
+  tasks:
+    - name: Araclari kur
+      ansible.builtin.apt:
+        name: [btrfs-progs, acl]
+        state: present
+
+    - name: Diskte dosya sistemi var mi
+      ansible.builtin.command: blkid -p -s TYPE -o value {{ disk1 }}
+      register: disk_type
+      changed_when: false
+      failed_when: disk_type.rc not in [0, 2]
+
+    - name: RAID1 olustur (yalniz disk bossa)
+      ansible.builtin.command: mkfs.btrfs -L nasdata -d raid1 -m raid1 {{ disk1 }} {{ disk2 }}
+      when: disk_type.rc == 2
+
+    - name: Bagla ve fstab'a ekle
+      ansible.posix.mount:
+        path: "{{ nas_root }}"
+        src: LABEL=nasdata
+        fstype: btrfs
+        opts: noatime,compress=zstd:1,nofail
+        state: mounted
+
+    - name: Gruplar
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+      loop: "{{ shares }}"
+
+    - name: Kullanicilar (sisteme giris yapamaz)
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: "{{ item.groups }}"
+        shell: /usr/sbin/nologin
+        create_home: false
+      loop: "{{ nas_users }}"
+
+    - name: Her paylasim icin ayri subvolume
+      ansible.builtin.command:
+        cmd: btrfs subvolume create {{ nas_root }}/{{ item.name }}
+        creates: "{{ nas_root }}/{{ item.name }}"
+      loop: "{{ shares }}"
+
+    - name: Sahiplik ve temel izin
+      ansible.builtin.file:
+        path: "{{ nas_root }}/{{ item.name }}"
+        state: directory
+        owner: root
+        group: "{{ item.group }}"
+        mode: "2770"
+      loop: "{{ shares }}"
+
+    - name: Grup yazma izni yeni dosyalara da gecsin
+      ansible.posix.acl:
+        path: "{{ nas_root }}/{{ item.name }}"
+        etype: group
+        entity: "{{ item.group }}"
+        permissions: rwx
+        default: true
+        state: present
+      loop: "{{ shares }}"
+
+    - name: Yoneticiler muhasebeyi yalniz okuyabilsin
+      ansible.posix.acl:
+        path: "{{ nas_root }}/accounting"
+        etype: group
+        entity: nas-managers
+        permissions: rx
+        default: "{{ item }}"
+        state: present
+      loop: [false, true]

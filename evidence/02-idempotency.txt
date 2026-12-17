@@ -1,0 +1,50 @@
+
+PLAY [Btrfs RAID1, klasorler ve izinler] ***************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [Araclari kur] ************************************************************
+ok: [nas-lab]
+
+TASK [Diskte dosya sistemi var mi] *********************************************
+ok: [nas-lab]
+
+TASK [RAID1 olustur (yalniz disk bossa)] ***************************************
+skipping: [nas-lab]
+
+TASK [Bagla ve fstab'a ekle] ***************************************************
+ok: [nas-lab]
+
+TASK [Gruplar] *****************************************************************
+ok: [nas-lab] => (item={'name': 'shared', 'group': 'nas-staff'})
+ok: [nas-lab] => (item={'name': 'accounting', 'group': 'nas-accounting'})
+ok: [nas-lab] => (item={'name': 'management', 'group': 'nas-managers'})
+
+TASK [Kullanicilar (sisteme giris yapamaz)] ************************************
+ok: [nas-lab] => (item={'name': 'staff1', 'groups': ['nas-staff']})
+ok: [nas-lab] => (item={'name': 'acct1', 'groups': ['nas-staff', 'nas-accounting']})
+ok: [nas-lab] => (item={'name': 'manager1', 'groups': ['nas-staff', 'nas-managers']})
+
+TASK [Her paylasim icin ayri subvolume] ****************************************
+ok: [nas-lab] => (item={'name': 'shared', 'group': 'nas-staff'})
+ok: [nas-lab] => (item={'name': 'accounting', 'group': 'nas-accounting'})
+ok: [nas-lab] => (item={'name': 'management', 'group': 'nas-managers'})
+
+TASK [Sahiplik ve temel izin] **************************************************
+ok: [nas-lab] => (item={'name': 'shared', 'group': 'nas-staff'})
+ok: [nas-lab] => (item={'name': 'accounting', 'group': 'nas-accounting'})
+ok: [nas-lab] => (item={'name': 'management', 'group': 'nas-managers'})
+
+TASK [Grup yazma izni yeni dosyalara da gecsin] ********************************
+ok: [nas-lab] => (item={'name': 'shared', 'group': 'nas-staff'})
+ok: [nas-lab] => (item={'name': 'accounting', 'group': 'nas-accounting'})
+ok: [nas-lab] => (item={'name': 'management', 'group': 'nas-managers'})
+
+TASK [Yoneticiler muhasebeyi yalniz okuyabilsin] *******************************
+ok: [nas-lab] => (item=False)
+ok: [nas-lab] => (item=True)
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

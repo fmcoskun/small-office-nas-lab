@@ -1,0 +1,29 @@
+staff1    shared      RW
+staff1    accounting  --
+staff1    management  --
+acct1     shared      RW
+acct1     accounting  RW
+acct1     management  --
+manager1  shared      RW
+manager1  accounting  R-
+manager1  management  RW
+--- Yeni dosya izinleri devraliyor mu
+manager1 okuma: IZIN VAR
+manager1 yazma: RED
+# file: /srv/nas/accounting/inherit-test.txt
+# owner: acct1
+# group: nas-accounting
+user::rw-
+group::rwx	#effective:rw-
+group:nas-accounting:rwx	#effective:rw-
+group:nas-managers:r-x	#effective:r--
+mask::rw-
+other::---
+
+--- RAID1
+Data, RAID1: total=1.00GiB, used=0.00B
+System, RAID1: total=8.00MiB, used=16.00KiB
+Metadata, RAID1: total=256.00MiB, used=176.00KiB
+GlobalReserve, single: total=5.50MiB, used=0.00B
+TARGET   SOURCE                       FSTYPE OPTIONS
+/srv/nas /dev/disk/by-id/virtio-data1 btrfs  rw,noatime,compress=zstd:1,discard=async,space_cache=v2,subvolid=5,subvol=/
