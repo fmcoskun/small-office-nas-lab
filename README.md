@@ -41,14 +41,19 @@ flowchart LR
 
 ## What I learned
 
-- **"Success" does not mean your data is backed up.** The first backup job
-  succeeded with 0 files because the shares were still empty. Only a restore
-  test proves a backup.
-- **A power cut can quietly break later backups.** The interrupted job left a
-  lock behind, so cleanup and integrity checks stopped running. The script now
-  clears stale locks, and failures trigger an alert.
-- **A cleanup job needs limits.** My first disk guard could have deleted all
-  older recordings when an unrelated file filled the disk. It now refuses.
+- **A successful job is not proof of a backup.** My first backup reported
+  success with 0 files, because the sample data had never been created. Now I
+  trust a backup only after restoring it and comparing contents and permissions.
+- **After a failure, test the next job too.** The power cut left all 44 files
+  intact and every service came back, but the interrupted backup left a lock
+  that stopped later cleanup and integrity checks. The script now clears stale
+  locks, and a failed backup sends a phone alert.
+- **Automation that deletes needs a limit.** The first disk guard could have
+  removed all older recordings when an unrelated file filled the disk. It now
+  checks what is using the space and refuses if recordings are not the cause.
+- **Moving a file keeps its old permissions.** A file moved into a share with
+  `mv` was there, but staff could not open it. Check access as a real user
+  after every migration.
 
 ## Run it
 
