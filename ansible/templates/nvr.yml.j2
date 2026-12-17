@@ -1,0 +1,26 @@
+rtspTransports: [tcp]
+rtspAddress: 127.0.0.1:8560
+rtmp: false
+webrtc: false
+srt: false
+moq: false
+hls: true
+hlsAddress: 127.0.0.1:8888
+hlsVariant: fmp4
+authInternalUsers:
+  - user: viewer
+    pass: "{{ cctv_password }}"
+    permissions:
+      - action: read
+pathDefaults:
+  record: true
+  recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f_%z
+  recordFormat: fmp4
+  recordSegmentDuration: 1m
+  recordDeleteAfter: 2h
+paths:
+{% for c in cameras %}
+  {{ c.name }}:
+    source: rtsp://127.0.0.1:{{ c.port }}/{{ c.name }}
+    rtspTransport: tcp
+{% endfor %}

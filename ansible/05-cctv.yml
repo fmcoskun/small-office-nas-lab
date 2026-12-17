@@ -1,0 +1,115 @@
+---
+- name: CCTV simulasyonu ve kayit
+  hosts: nas
+  become: true
+  vars:
+    cameras:
+      - { name: cam1, port: 8554, pattern: testsrc2 }
+      - { name: cam2, port: 8555, pattern: testsrc }
+
+  tasks:
+    - name: CCTV diskini bicimlendir (yalniz bossa)
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/disk/by-id/virtio-cctv
+        opts: -L nascctv
+
+    - name: CCTV diskini bagla
+      ansible.posix.mount:
+        path: /srv/cctv
+        src: LABEL=nascctv
+        fstype: ext4
+        opts: noatime,nofail
+        state: mounted
+
+    - name: Klasorler
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0750"
+      loop: [/srv/cctv/recordings, /opt/cctv, /etc/systemd/system/docker.service.d]
+
+    - name: Docker, CCTV diskinden sonra baslasin
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/docker.service.d/cctv.conf
+        mode: "0644"
+        content: |
+          [Unit]
+          After=srv-cctv.mount
+
+    - name: Docker kur
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2]
+        state: present
+
+    - name: Kamera ayarlari
+      ansible.builtin.template:
+        src: cam.yml.j2
+        dest: "/opt/cctv/{{ item.name }}.yml"
+        mode: "0600"
+      loop: "{{ cameras }}"
+      notify: CCTV yeniden baslat
+
+    - name: NVR ayari
+      ansible.builtin.template:
+        src: nvr.yml.j2
+        dest: /opt/cctv/nvr.yml
+        mode: "0600"
+      no_log: true
+      notify: CCTV yeniden baslat
+
+    - name: Compose dosyasi
+      ansible.builtin.template:
+        src: compose.yml.j2
+        dest: /opt/cctv/compose.yml
+        mode: "0600"
+
+    - name: Konteynerleri baslat
+      community.docker.docker_compose_v2:
+        project_src: /opt/cctv
+        state: present
+
+    - name: Disk korumasi betigi
+      ansible.builtin.copy:
+        src: cctv-guard.sh
+        dest: /usr/local/sbin/cctv-guard
+        mode: "0755"
+
+    - name: Disk korumasi servisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/cctv-guard.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=CCTV disk doluluk korumasi
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/sbin/cctv-guard
+
+    - name: Disk korumasi zamanlayicisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/cctv-guard.timer
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=CCTV disk korumasini 5 dakikada bir calistir
+
+          [Timer]
+          OnCalendar=*:0/5
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Disk korumasi acik
+      ansible.builtin.systemd_service:
+        name: cctv-guard.timer
+        state: started
+        enabled: true
+        daemon_reload: true
+
+  handlers:
+    - name: CCTV yeniden baslat
+      community.docker.docker_compose_v2:
+        project_src: /opt/cctv
+        state: restarted

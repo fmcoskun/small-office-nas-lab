@@ -1,0 +1,14 @@
+rtspTransports: [tcp]
+rtspAddress: 127.0.0.1:{{ item.port }}
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+paths:
+  {{ item.name }}:
+    runOnInit: >-
+      ffmpeg -loglevel error -re -f lavfi -i {{ item.pattern }}=size=1280x720:rate=10
+      -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p -g 20 -b:v 500k
+      -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:{{ item.port }}/{{ item.name }}
+    runOnInitRestart: true

@@ -1,0 +1,26 @@
+name: cctv
+x-common: &common
+  image: bluenviron/mediamtx:1.22.1-ffmpeg
+  network_mode: host
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+services:
+{% for c in cameras %}
+  {{ c.name }}:
+    <<: *common
+    container_name: {{ c.name }}
+    volumes:
+      - ./{{ c.name }}.yml:/mediamtx.yml:ro
+{% endfor %}
+  nvr:
+    <<: *common
+    container_name: nvr
+    volumes:
+      - ./nvr.yml:/mediamtx.yml:ro
+      - /etc/localtime:/etc/localtime:ro
+      - type: bind
+        source: /srv/cctv/recordings
+        target: /recordings
+        bind: { create_host_path: false }

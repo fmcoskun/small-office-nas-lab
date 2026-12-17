@@ -1,0 +1,51 @@
+
+PLAY [CCTV simulasyonu ve kayit] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [CCTV diskini bicimlendir (yalniz bossa)] *********************************
+ok: [nas-lab]
+
+TASK [CCTV diskini bagla] ******************************************************
+ok: [nas-lab]
+
+TASK [Klasorler] ***************************************************************
+ok: [nas-lab] => (item=/srv/cctv/recordings)
+ok: [nas-lab] => (item=/opt/cctv)
+ok: [nas-lab] => (item=/etc/systemd/system/docker.service.d)
+
+TASK [Docker, CCTV diskinden sonra baslasin] ***********************************
+ok: [nas-lab]
+
+TASK [Docker kur] **************************************************************
+ok: [nas-lab]
+
+TASK [Kamera ayarlari] *********************************************************
+ok: [nas-lab] => (item={'name': 'cam1', 'port': 8554, 'pattern': 'testsrc2'})
+ok: [nas-lab] => (item={'name': 'cam2', 'port': 8555, 'pattern': 'testsrc'})
+
+TASK [NVR ayari] ***************************************************************
+ok: [nas-lab]
+
+TASK [Compose dosyasi] *********************************************************
+ok: [nas-lab]
+
+TASK [Konteynerleri baslat] ****************************************************
+ok: [nas-lab]
+
+TASK [Disk korumasi betigi] ****************************************************
+ok: [nas-lab]
+
+TASK [Disk korumasi servisi] ***************************************************
+ok: [nas-lab]
+
+TASK [Disk korumasi zamanlayicisi] *********************************************
+ok: [nas-lab]
+
+TASK [Disk korumasi acik] ******************************************************
+ok: [nas-lab]
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

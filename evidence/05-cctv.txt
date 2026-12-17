@@ -1,0 +1,26 @@
+cam1: Up About a minute
+cam2: Up About a minute
+nvr: Up About a minute
+--- Kayitlar (tamamlanmis son dosya)
+cam1: 3 dosya, son: 2026-12-17_11-11-11-647538_+0300.mp4
+codec_name=h264
+width=1280
+height=720
+duration=60.000000
+cam2: 3 dosya, son: 2026-12-17_11-11-11-561151_+0300.mp4
+codec_name=h264
+width=1280
+height=720
+duration=60.000000
+--- Canli izleme
+Parola ile: IZIN VAR
+Parolasiz:  RED
+--- Dinlenen portlar
+127.0.0.1:8888
+127.0.0.1:8555
+127.0.0.1:8554
+127.0.0.1:8560
+--- Disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vde        2.9G   12M  2.8G   1% /srv/cctv
+active
