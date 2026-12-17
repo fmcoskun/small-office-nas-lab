@@ -1,0 +1,33 @@
+
+PLAY [Samba paylasimlari] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [nas-lab]
+
+TASK [Samba kur] ***************************************************************
+ok: [nas-lab]
+
+TASK [Samba ayari] *************************************************************
+ok: [nas-lab]
+
+TASK [Kayitli Samba kullanicilari] *********************************************
+ok: [nas-lab]
+
+TASK [Eksik Samba kullanicilarini ekle] ****************************************
+skipping: [nas-lab] => (item=(censored due to no_log)) 
+skipping: [nas-lab] => (item=(censored due to no_log)) 
+skipping: [nas-lab] => (item=(censored due to no_log)) 
+skipping: [nas-lab]
+
+TASK [UFW - SMB yalniz yerel agdan] ********************************************
+ok: [nas-lab]
+
+TASK [smbd acik] ***************************************************************
+ok: [nas-lab]
+
+TASK [Eski NetBIOS servisi kapali] *********************************************
+ok: [nas-lab]
+
+PLAY RECAP *********************************************************************
+nas-lab                    : ok=7    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

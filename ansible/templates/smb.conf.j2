@@ -1,0 +1,21 @@
+[global]
+   server role = standalone server
+   server min protocol = SMB3_00
+   smb encrypt = required
+   map to guest = never
+   disable netbios = yes
+   smb ports = 445
+   load printers = no
+   printcap name = /dev/null
+   disable spoolss = yes
+   inherit acls = yes
+   create mask = 0660
+   directory mask = 2770
+
+{% for s in shares %}
+[{{ s.name }}]
+   path = /srv/nas/{{ s.name }}
+   read only = no
+   valid users = {{ s.valid }}
+
+{% endfor %}

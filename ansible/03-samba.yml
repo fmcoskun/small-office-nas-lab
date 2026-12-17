@@ -1,0 +1,62 @@
+---
+- name: Samba paylasimlari
+  hosts: nas
+  become: true
+  vars:
+    lan_cidr: 192.168.122.0/24
+    shares:
+      - { name: shared, valid: "@nas-staff" }
+      - { name: accounting, valid: "@nas-accounting @nas-managers" }
+      - { name: management, valid: "@nas-managers" }
+
+  tasks:
+    - name: Samba kur
+      ansible.builtin.apt:
+        name: [samba, smbclient]
+        state: present
+
+    - name: Samba ayari
+      ansible.builtin.template:
+        src: smb.conf.j2
+        dest: /etc/samba/smb.conf
+        mode: "0644"
+        validate: testparm -s %s
+      notify: Samba yeniden baslat
+
+    - name: Kayitli Samba kullanicilari
+      ansible.builtin.command: pdbedit -L
+      register: smb_users
+      changed_when: false
+
+    - name: Eksik Samba kullanicilarini ekle
+      ansible.builtin.command:
+        cmd: smbpasswd -s -a {{ item }}
+        stdin: "{{ smb_passwords[item] }}\n{{ smb_passwords[item] }}"
+      loop: [staff1, acct1, manager1]
+      when: smb_users.stdout_lines | select('match', '^' ~ item ~ ':') | list | length == 0
+      no_log: true
+
+    - name: UFW - SMB yalniz yerel agdan
+      community.general.ufw:
+        rule: allow
+        port: "445"
+        proto: tcp
+        src: "{{ lan_cidr }}"
+
+    - name: smbd acik
+      ansible.builtin.systemd_service:
+        name: smbd
+        state: started
+        enabled: true
+
+    - name: Eski NetBIOS servisi kapali
+      ansible.builtin.systemd_service:
+        name: nmbd
+        state: stopped
+        enabled: false
+
+  handlers:
+    - name: Samba yeniden baslat
+      ansible.builtin.systemd_service:
+        name: smbd
+        state: restarted

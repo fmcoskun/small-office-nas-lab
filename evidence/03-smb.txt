@@ -1,0 +1,15 @@
+staff1    shared      RW
+staff1    accounting  --
+staff1    management  --
+acct1     shared      RW
+acct1     accounting  RW
+acct1     management  --
+manager1  shared      RW
+manager1  accounting  R-
+manager1  management  RW
+--- Reddedilmesi gerekenler
+Parolasiz: RED
+Eski SMB2: RED
+--- Tasima: 0600 izinli eski dosya mv ile shared'a
+Tasimadan sonra staff1 okuma: RED
+Duzeltmeden sonra staff1 okuma: IZIN VAR
