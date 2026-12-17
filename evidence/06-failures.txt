@@ -1,0 +1,23 @@
+=== 1. Kamera kopmasi
+cam1 kapali -> cam1: KAYIT YOK, cam2: KAYIT VAR
+cam1 acildi -> cam1: KAYIT VAR
+=== 2. Disk eski kayitlarla doluyor
+Once: 91%
+3 eski kayit silindi, doluluk %80
+Koruma cikis kodu: 0
+cam1: KAYIT VAR
+=== 3. Disk yabanci dosyayla tamamen doluyor
+Doluluk: 100%, sistem diski: 15%
+cam1: KAYIT YOK, SSH ve sistem calisiyor
+HATA: diski kayit disi dosyalar doldurmus, kayitlara dokunulmadi
+Koruma cikis kodu: 1
+Kayit dosyasi: once 51, sonra 51
+Yer acildi -> cam1: KAYIT VAR, cam2: KAYIT VAR
+=== 4. CCTV diski bagli degil
+NVR: BASLAMADI
+Sistem diskine yazildi: HAYIR
+Disk geri geldi -> cam1: KAYIT VAR
+=== 5. Yedek diski bagli degil
+Yedek: exit-code
+Sistem diskine yazildi: HAYIR
+Disk geri geldi: success
