@@ -11,6 +11,8 @@ Written for the owner, not for IT staff. Example for a fictional office.
 | management | Managers only |
 
 - Files are kept on two disks. If one disk fails, the other still has them.
+- If a disk fails, the files are safe but the shares stay closed until the
+  administrator acts. Tested: see "If a disk fails" below.
 - A backup runs every night at 02:00 to a separate disk.
 - Cameras record all the time. Recordings are kept for 2 hours in this lab.
   Agree on the real period before going live.
@@ -26,6 +28,19 @@ Stop and contact your administrator, who can restore it from a local snapshot:
 ```bash
 sudo ls /srv/nas/.snapshots
 sudo cp -a /srv/nas/.snapshots/<DATE>/accounting/<FILE> /srv/nas/accounting/
+```
+
+## If a disk fails
+
+Symptom: shares are empty or will not open, and the next nightly backup fails.
+The administrator mounts the remaining disk, then replaces the failed one:
+
+```bash
+sudo mount -o degraded,noatime,compress=zstd:1 LABEL=nasdata /srv/nas
+sudo btrfs filesystem show /srv/nas          # note the devid marked MISSING
+sudo btrfs replace start -B <DEVID> /dev/disk/by-id/<NEW-DISK> /srv/nas
+sudo btrfs balance start -dconvert=raid1,soft -mconvert=raid1,soft /srv/nas
+sudo btrfs scrub start -B /srv/nas
 ```
 
 ## Phone alerts

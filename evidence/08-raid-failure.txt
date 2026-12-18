@@ -1,0 +1,59 @@
+=== 1. Sessiz bozulma: /srv/nas/shared/photo-7.bin kopyasi data2 uzerinde bozuluyor
+Btrfs mantiksal adres: 300048384
+mirror 1 logical 300048384 physical 300048384 device /dev/vdb
+mirror 2 logical 300048384 physical 279076864 device /dev/vdc
+data2 uzerinde 279076864 adresine 4 KB rastgele veri yazildi
+Dosya okununca: ICERIK DOGRU
+BTRFS warning (device vdb): csum failed root 256 ino 266 off 0 csum 0xbec3ffb0 expected csum 0x9165f372 mirror 2
+BTRFS info (device vdb): read error corrected: ino 266 off 0 (dev /dev/vdc sector 545072)
+--- scrub
+Status:           finished
+Error summary:    no errors found
+[/dev/vdc].corruption_errs  1
+45 dosya: SAGLAM
+=== 2. data2 diski sokuldu, VM yeniden acildi
+Sistem acildi: EVET (uptime 75 sn)
+/srv/nas: BAGLI DEGIL
+BTRFS: device label nasdata devid 1 transid 31 /dev/vdb scanned by btrfs (258)
+smbd: active, docker: active
+cam2: Up About a minute
+cam1: Up About a minute
+nvr: Up About a minute
+--- Personel dosyaya ulasabiliyor mu
+staff1 shared: ERISEMIYOR
+/srv/nas klasoru bos (sistem diskindeki bos baglama noktasi)
+--- Yedek
+Yedek: exit-code
+HATA: /srv/nas bagli degil
+=== 3. Tek diskle acil durum baglamasi
+/srv/nas: degraded BAGLANDI
+	Total devices 2 FS bytes used 8.02MiB
+	devid    1 size 10.00GiB used 1.29GiB path /dev/vdb
+	devid    2 size 0 used 0 path  MISSING
+45 dosya: SAGLAM
+staff1 shared: IZIN VAR
+staff1 accounting: RED (izinler korunmus)
+=== 4. Yeni disk (data3) ile onarim
+virtio-data1
+virtio-data3
+Performing full device TRIM /dev/vde (10.00GiB) ...
+replace: TAMAM
+Started on 18.Dec 09:24:08, finished on 18.Dec 09:24:08, 0 write errs, 0 uncorr. read errs
+Done, had to relocate 2 out of 6 chunks
+	Total devices 2 FS bytes used 8.02MiB
+	devid    1 size 10.00GiB used 2.54GiB path /dev/vdb
+	devid    2 size 10.00GiB used 2.54GiB path /dev/vde
+Data, RAID1: total=2.00GiB, used=7.66MiB
+System, RAID1: total=40.00MiB, used=16.00KiB
+Metadata, RAID1: total=512.00MiB, used=352.00KiB
+=== 5. Normal yeniden baslatma, elle mudahale yok
+/srv/nas: BAGLI (degraded degil)
+	devid    1 size 10.00GiB used 2.54GiB path /dev/vdb
+	devid    2 size 10.00GiB used 2.54GiB path /dev/vdc
+Status:           finished
+Error summary:    no errors found
+45 dosya: SAGLAM
+staff1/shared:R staff1/accounting:- staff1/management:- acct1/shared:R acct1/accounting:R acct1/management:- manager1/shared:R manager1/accounting:R manager1/management:R 
+Yedek: success
+no errors were found
+TAMAM: 20261218-092509

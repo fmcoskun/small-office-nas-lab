@@ -37,6 +37,9 @@ flowchart LR
 | Power loss during a backup | Data intact, services restart, **next backup job failed** | [log](evidence/06-power-cut.txt) |
 | Same stale lock after the fix | Lock cleared, backup and check pass | [log](evidence/06-lock-fix.txt) |
 | Backup failure and camera outage | Phone alerts received | [log](evidence/06-alerts.txt) |
+| Silent corruption on one RAID1 disk | Detected by checksum, repaired from the other disk | [log](evidence/08-raid-failure.txt) |
+| One RAID1 disk removed | Data intact, but **the share did not mount by itself** until mounted `degraded` | [log](evidence/08-raid-failure.txt) |
+| New disk added with `btrfs replace` | Mirror rebuilt, normal boot, 45 files and backup pass | [log](evidence/08-raid-failure.txt) |
 | Full rebuild from a clean VM | All six playbooks pass, core tests repeated | [log](evidence/07-rebuild.txt) |
 
 ## What I learned
