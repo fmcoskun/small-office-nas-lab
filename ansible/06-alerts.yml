@@ -31,7 +31,7 @@
         src: "{{ item }}.sh"
         dest: "/usr/local/sbin/{{ item }}"
         mode: "0755"
-      loop: [nas-notify, cctv-health]
+      loop: [nas-notify, cctv-health, nas-health]
 
     - name: Hata bildirimi servisi
       ansible.builtin.copy:
@@ -82,9 +82,38 @@
           [Install]
           WantedBy=timers.target
 
-    - name: Zamanlayici acik
+    - name: Disk saglik servisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nas-health.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Paylasim diski bagli ve RAID1 saglam mi
+
+          [Service]
+          Type=oneshot
+          Environment=PATH=/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+          ExecStart=/usr/local/sbin/nas-health
+
+    - name: Disk saglik zamanlayicisi
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nas-health.timer
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Paylasim diskini dakikada bir kontrol et
+
+          [Timer]
+          OnBootSec=3min
+          OnUnitActiveSec=1min
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Zamanlayicilar acik
       ansible.builtin.systemd_service:
-        name: cctv-health.timer
+        name: "{{ item }}"
         state: started
         enabled: true
         daemon_reload: true
+      loop: [cctv-health.timer, nas-health.timer]

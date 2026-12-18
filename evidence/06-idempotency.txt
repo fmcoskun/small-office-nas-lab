@@ -18,6 +18,7 @@ ok: [nas-lab]
 TASK [Betikler] ****************************************************************
 ok: [nas-lab] => (item=nas-notify)
 ok: [nas-lab] => (item=cctv-health)
+ok: [nas-lab] => (item=nas-health)
 
 TASK [Hata bildirimi servisi] **************************************************
 ok: [nas-lab]
@@ -32,9 +33,16 @@ ok: [nas-lab]
 TASK [Kamera saglik zamanlayicisi] *********************************************
 ok: [nas-lab]
 
-TASK [Zamanlayici acik] ********************************************************
+TASK [Disk saglik servisi] *****************************************************
 ok: [nas-lab]
 
+TASK [Disk saglik zamanlayicisi] ***********************************************
+ok: [nas-lab]
+
+TASK [Zamanlayicilar acik] *****************************************************
+ok: [nas-lab] => (item=cctv-health.timer)
+ok: [nas-lab] => (item=nas-health.timer)
+
 PLAY RECAP *********************************************************************
-nas-lab                    : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+nas-lab                    : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

@@ -1,0 +1,8 @@
+=== 1. Paylasim diski baglantisi kopuyor
+=== 2. Ikinci diskte sessiz bozulma
+[/dev/vdc].corruption_errs  1
+Error summary:    no errors found
+gonderildi: NAS paylasimlari bagli degil, dosyalara erisilemiyor
+gonderildi: Duzeldi: NAS paylasimlari bagli degil, dosyalara erisilemiyor
+gonderildi: RAID1 diskinde sorun var: eksik disk veya okuma hatasi
+gonderildi: Duzeldi: RAID1 diskinde sorun var: eksik disk veya okuma hatasi

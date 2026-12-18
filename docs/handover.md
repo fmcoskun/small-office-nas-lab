@@ -50,6 +50,9 @@ sudo btrfs scrub start -B /srv/nas
 | nas-backup basarisiz oldu (backup failed) | Contact the administrator the same day |
 | cam1 kayit yapmiyor (camera not recording) | Check the camera's power and cable |
 | cctv-guard basarisiz oldu (CCTV disk problem) | Contact the administrator |
+| NAS paylasimlari bagli degil (shares not available) | Contact the administrator now, staff cannot open files |
+| RAID1 diskinde sorun var (disk problem) | Contact the administrator the same day, files are still safe |
+| Duzeldi: ... (fixed) | No action needed |
 
 No alert is not proof that all is well: alerts need power and internet.
 

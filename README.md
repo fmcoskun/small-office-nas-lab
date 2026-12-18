@@ -39,6 +39,7 @@ flowchart LR
 | Backup failure and camera outage | Phone alerts received | [log](evidence/06-alerts.txt) |
 | Silent corruption on one RAID1 disk | Detected by checksum, repaired from the other disk | [log](evidence/08-raid-failure.txt) |
 | One RAID1 disk removed | Data intact, but **the share did not mount by itself** until mounted `degraded` | [log](evidence/08-raid-failure.txt) |
+| Share not mounted, RAID1 read error | Phone alert within a minute, and again when fixed | [log](evidence/08-disk-alerts.txt) |
 | New disk added with `btrfs replace` | Mirror rebuilt, normal boot, 45 files and backup pass | [log](evidence/08-raid-failure.txt) |
 | Full rebuild from a clean VM | All six playbooks pass, core tests repeated | [log](evidence/07-rebuild.txt) |
 
@@ -57,6 +58,11 @@ flowchart LR
 - **Moving a file keeps its old permissions.** A file moved into a share with
   `mv` was there, but staff could not open it. Check access as a real user
   after every migration.
+
+- **A mirror protects the data, not the service.** With one disk removed,
+  every file was safe, but the share did not mount and staff would have seen
+  empty folders. The only warning was the failed backup at 02:00. A one-minute
+  disk check now sends the alert.
 
 ## Run it
 
