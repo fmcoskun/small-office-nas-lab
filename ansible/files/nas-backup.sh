@@ -50,3 +50,10 @@ ls -1d "$SNAP"/20* | head -n -"$KEEP" | while read -r old; do
   rmdir "$old"
 done
 echo "TAMAM: $TS"
+
+# Olu adam anahtari: adres tanimliysa disaridaki izleme servisine "bitti" de.
+# Sinyal gelmezse uyariyi o servis gonderir. Gonderilemezse yedek yine basarili sayilir.
+HC=/etc/nas-backup/healthcheck-url
+if [ -s "$HC" ]; then
+  curl -fsS -m 10 --retry 3 -o /dev/null "$(cat "$HC")" || echo "UYARI: olu adam sinyali gonderilemedi" >&2
+fi

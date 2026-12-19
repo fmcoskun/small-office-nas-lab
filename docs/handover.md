@@ -52,9 +52,13 @@ sudo btrfs scrub start -B /srv/nas
 | cctv-guard basarisiz oldu (CCTV disk problem) | Contact the administrator |
 | NAS paylasimlari bagli degil (shares not available) | Contact the administrator now, staff cannot open files |
 | RAID1 diskinde sorun var (disk problem) | Contact the administrator the same day, files are still safe |
+| nas-lab sanal makinesi yanit vermiyor (NAS not answering) | Check the NAS is powered on, then contact the administrator |
 | Duzeldi: ... (fixed) | No action needed |
 
 No alert is not proof that all is well: alerts need power and internet.
+A second watcher on the host machine reports when the NAS stops answering,
+but it cannot report its own power loss. For that, an outside check service
+that expects a signal after every nightly backup is recommended (see Still to agree).
 
 ## Regular checks
 
@@ -72,3 +76,4 @@ place away from the NAS. Without it, the backup cannot be opened by anyone.
 - Off-site backup location
 - Camera retention period and privacy notice
 - Who receives alerts during holidays
+- Whether to use an outside check service (e.g. Healthchecks.io) for the nightly backup signal

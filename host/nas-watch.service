@@ -1,0 +1,6 @@
+[Unit]
+Description=nas-lab bekcisi (VM ve SMB erisimi)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nas-watch

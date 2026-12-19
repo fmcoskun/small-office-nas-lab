@@ -1,0 +1,30 @@
+# Olu adam anahtari ve sunucu bekcisi, 19 Aralik 2026
+
+## 1. Yedek sonu sinyali (nas-backup.sh, healthcheck-url tanimliysa)
+VM icinde gecici bir web sunucusu (127.0.0.1:8099) sinyal adresi olarak verildi.
+systemctl start nas-backup
+Result=success
+Gelen istek: GET /ping-deneme HTTP/1.1
+
+Kapali bir adres verildi (127.0.0.1:8098):
+Result=success
+TAMAM: 20261219-105549
+UYARI: olu adam sinyali gonderilemedi
+-> Sinyal gonderilemese de yedek basarili sayildi. Deneme adresi silindi,
+   gercek adres (Healthchecks.io gibi) henuz tanimli degil.
+
+## 2. Sunucu bekcisi (host/nas-watch.sh, KVM sunucusunda 5 dakikada bir)
+Ilk surum durumu virsh ile okuyordu. Kullanici servisi libvirt soketine erisemedi
+("Permission denied") ve calisan VM icin yanlis uyari gonderdi:
+10:57:30 gonderildi: nas-lab sanal makinesi calismiyor
+Duzeltme: VM durumu ping ve SMB portuyla, agdan kontrol ediliyor.
+10:57:50 gonderildi: Duzeldi: nas-lab sanal makinesi yanit vermiyor
+
+VM duzgunce kapatildi (virsh shutdown), bekci calistirildi:
+durum: shut off
+10:59:12 gonderildi: nas-lab sanal makinesi yanit vermiyor
+VM baslatildi, SMB 10:59:26'da acildi:
+10:59:27 gonderildi: Duzeldi: nas-lab sanal makinesi yanit vermiyor
+
+Acilistan sonra: smbd, docker, nas-health.timer, nas-backup.timer active;
+/srv/nas bagli (/dev/vdb); 3 konteyner calisiyor; hata veren unit yok.

@@ -41,6 +41,7 @@ flowchart LR
 | One RAID1 disk removed | Data intact, but **the share did not mount by itself** until mounted `degraded` | [log](evidence/08-raid-failure.txt) |
 | Share not mounted, RAID1 read error | Phone alert within a minute, and again when fixed | [log](evidence/08-disk-alerts.txt) |
 | New disk added with `btrfs replace` | Mirror rebuilt, normal boot, 45 files and backup pass | [log](evidence/08-raid-failure.txt) |
+| VM shut down completely | Watcher on the KVM host alerted after one minute, and again when it was back | [log](evidence/09-dead-man.txt) |
 | Full rebuild from a clean VM | All six playbooks pass, core tests repeated | [log](evidence/07-rebuild.txt) |
 
 ## What I learned
@@ -76,6 +77,17 @@ cp secrets.example.yml secrets.yml   # then edit it
 for p in 0*.yml; do ansible-playbook "$p" -e @secrets.yml; done
 ```
 
+Optional: set `healthcheck_url` in `secrets.yml` (for example a Healthchecks.io
+check). The nightly backup pings it when it finishes, so a missing ping means
+the backup or the whole machine is down.
+
+The watcher in `host/` runs on the KVM host and alerts when the VM stops
+answering. It needs no sudo, only `loginctl enable-linger` for the user:
+
+```bash
+bash host/install.sh user@kvm-host
+```
+
 A second run of each playbook reports `changed=0`. Comments, task names and
 test output are in Turkish.
 
@@ -88,6 +100,9 @@ test output are in Turkish.
 - The backup disk is in the same machine, so it does not protect against fire
   or theft. A real office also needs an off-site copy.
 - The admin user has passwordless sudo for lab convenience.
+- The host watcher runs on the same machine as the VM, so it cannot report a
+  host failure. The backup ping covers that only once `healthcheck_url` is set
+  to an outside service; in this lab it is not set.
 - This is not a Synology system. See the [Synology mapping](docs/synology-mapping.md).
 
 ## Documents
